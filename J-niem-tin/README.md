@@ -11,6 +11,6 @@ Chuỗi 8 bài, một mạch nhân quả (đọc theo thứ tự). Nguồn: plan
 | [J04](04-verification.md) | Agent tự chạy sản phẩm, Feature Map, đúng ≠ đẹp |
 | [J05](05-eval-cho-skill.md) | Eval cho skill, rò rỉ đánh giá, Wilson/Newcombe |
 | [J06](06-quyen-kiem-duoc.md) | Autonomy theo số đo, write_paths, cô lập thật vs regex |
-| [J07](07-ba-vong-phan-hoi.md) | "Đêm qua làm được gì?": ba vòng phản hồi (mảng/lô/mốc), ai kiểm người kiểm, harness trả lời câu hỏi planning |
+| [J07](07-ba-vong-phan-hoi.md) | "Đêm qua làm được gì?": ai kiểm người nói "xong" (bản dễ đọc; [bản kỹ thuật](07b-ba-vong-phan-hoi-ky-thuat.md)) |
 
 Khuôn bài: [../CACH-HOC.md](../CACH-HOC.md). Mỗi bài ≤ 10 phút, chỉ dùng khái niệm của bài trước.
