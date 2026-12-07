@@ -1,6 +1,6 @@
 # Chặng J — Niềm tin vào agent: từ "agent tự khai" sang "máy kiểm + quyền kiếm được"
 
-Chuỗi 7 bài, một mạch nhân quả (đọc theo thứ tự). Nguồn: plan migrate `tools/harness/wip/trust-migration-plan.md` của một monorepo game (không công khai).
+Chuỗi 8 bài, một mạch nhân quả (đọc theo thứ tự). Nguồn: plan migrate `tools/harness/wip/trust-migration-plan.md` của một monorepo game (không công khai).
 
 | Bài | Nội dung |
 |---|---|
@@ -11,5 +11,6 @@ Chuỗi 7 bài, một mạch nhân quả (đọc theo thứ tự). Nguồn: plan
 | [J04](04-verification.md) | Agent tự chạy sản phẩm, Feature Map, đúng ≠ đẹp |
 | [J05](05-eval-cho-skill.md) | Eval cho skill, rò rỉ đánh giá, Wilson/Newcombe |
 | [J06](06-quyen-kiem-duoc.md) | Autonomy theo số đo, write_paths, cô lập thật vs regex |
+| [J07](07-ba-vong-phan-hoi.md) | "Đêm qua làm được gì?": ba vòng phản hồi (mảng/lô/mốc), ai kiểm người kiểm, harness trả lời câu hỏi planning |
 
 Khuôn bài: [../CACH-HOC.md](../CACH-HOC.md). Mỗi bài ≤ 10 phút, chỉ dùng khái niệm của bài trước.
