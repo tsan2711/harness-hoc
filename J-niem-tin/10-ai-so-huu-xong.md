@@ -1,7 +1,7 @@
 # J10 — Ai định nghĩa "xong", và làm sao thước đo không trôi
 
 > Cần đọc trước: J02 (Goodhart), J06 (quyền kiếm được), J08 (bản đồ).
-> Đối chiếu với code và tài liệu của một monorepo game không công khai, 2026-12-07.
+> Đối chiếu với code và tài liệu của một monorepo game không công khai, 2026-12-07; kiểm lại hai chỗ hở ngày 2026-12-08.
 
 ## Chuyện mở đầu
 
@@ -55,6 +55,7 @@ Kế hoạch được sinh từ đây: **việc = điều kiện đang đỏ ho�
 
 **Chỗ hở thật:** trạng thái xanh/đỏ của từng điều kiện nằm ở một bảng hoàn thiện **ghi tay**, chưa có gì tự chạy phép đo. Game đang thử hiện 0/10 xanh cho mốc soft launch; con số đó nghĩa là *chưa đo*, không phải *trượt*.
 Lần chạy thử đầu tiên cũng lộ một chuyện nhỏ nhưng đau: nhiều lệnh kiểm viết trong cấu hình game sai cú pháp (gọi tên game như một đối số mà công cụ không nhận), nếu máy gọi nguyên văn thì chạy không nổi. Nghĩa là danh sách có đó, nhưng "đo được" mới là một nửa.
+**Tới 8/12:** đã chốt thêm một bước kiểm lúc commit để lệnh đo mới viết phải đúng cú pháp (không cần mở Unity). Bước đó **chưa dựng**, và các lệnh sai vẫn còn nguyên.
 
 ## 4. Luật một chiều: chặn đúng chỗ trôi
 
@@ -71,6 +72,7 @@ Lý do hợp lý: "16 → 12 ms" là siết nhưng "60 → 45 FPS" là nới, v�
 (Ngoại lệ nhỏ: đổi người chấm *từ* "máy" sang người thì không bị chặn, vì đó là đổi sang kiểm kỹ hơn.)
 
 **Chỗ hở:** bánh cóc chỉ canh *thay đổi sau khi chốt*. Bản định nghĩa ban đầu do chính văn phòng viết, chưa có ai độc lập đọc lại. Điều kiện viết quá dễ từ đầu thì ratchet giữ nguyên cái dễ đó.
+Cũng vì "thêm là tự do" nên mục tiêu còn trôi được theo đường thêm: điều kiện mới không dính gì tới ý định vẫn vào danh sách. Cách chặn đã chốt (điều kiện mới phải trích một dòng mục đích hoặc điều cấm trong gói ý định) **chưa dựng** (J11).
 
 ## 5. Phương án đã bỏ: agent tự đổi thước đo
 

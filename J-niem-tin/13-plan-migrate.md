@@ -2,6 +2,7 @@
 
 > Cần đọc trước: J08 (bản đồ), J09–J12 (từng chỗ hở). Đọc cuối cùng của chặng J.
 > Kết quả đo đầu tiên (tối 2026-12-07) lấy từ hai phép đo độc lập của chính buổi debate; chỗ nào mẫu nhỏ thì ghi rõ.
+> **Cập nhật 2026-12-08:** xem mục "Một ngày sau" ngay dưới.
 
 ## Chuyện mở đầu
 
@@ -14,6 +15,21 @@ Nếu bạn chỉ làm được một việc trong tuần để biết hệ này
 Thử chọn trước khi đọc. Gợi ý để tự phản biện: việc bạn chọn là một phép *đo*, hay một phép *sửa*?
 
 ---
+
+## Một ngày sau: năm việc chen lên trước
+
+Tối 7/12, sau khi bài này viết xong, chủ dự án chốt thêm năm việc. Chúng đi trước sáu bước bên dưới vì là sửa chỗ **thước đo không chạy được**. Kiểm lại trong code sáng 8/12:
+
+| Việc | Hiện trạng |
+|---|---|
+| Ước tính của mảng tới được sổ lô | **xong**, đã vào nhánh chính |
+| Bỏ trần cố định token, lượt, giờ, số phiên, số việc | **xong**, đã vào nhánh chính (J09) |
+| Kiểm cú pháp lệnh đo điều kiện phát hành lúc commit | chưa làm; đây là việc đi trước bước 2 |
+| Sự kiện "vượt dự báo" và hệ số thật/ước theo loại việc | chưa làm (J12) |
+| Chống trôi mục tiêu giữa hai mốc | chưa làm (J11) |
+
+Bản cập nhật này chỉ kiểm lại năm việc trên, không đo lại sáu bước.
+Một bài học từ chính đợt này: năm việc được xếp thành một chuỗi, mảng sau chờ mảng trước. Mảng thứ hai bị cắt, ba mảng còn lại không chạy. "Mỗi bước qua cổng mới sang bước sau" chỉ đúng khi bước sau **thật sự cần** bước trước (J14).
 
 ## 1. Nguyên tắc xếp thứ tự: đo, rồi sửa đúng chỗ đo chỉ ra, rồi mới mở rộng
 

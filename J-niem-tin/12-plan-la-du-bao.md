@@ -1,7 +1,7 @@
 # J12 — Kế hoạch là một lời dự báo: ghi ước tính, rồi so với số thật
 
 > Cần đọc trước: J02 (đo trước khi sửa), J07 (agent tự tin quá mức), J08 (chặng cổng gửi).
-> Đối chiếu với code và sổ chạy của một monorepo game không công khai, 2026-12-07; mẫu nhỏ thì ghi rõ.
+> Đối chiếu với code và sổ chạy của một monorepo game không công khai, 2026-12-07; cập nhật 2026-12-08. Mẫu nhỏ thì ghi rõ.
 
 ## Chuyện mở đầu
 
@@ -24,7 +24,9 @@ Trong khoa học dự báo (thời tiết, bầu cử) một dự báo chỉ có
 
 Phần "chứ không chỉ ước lại" là điểm mấu chốt: lệch gấp đôi thường không phải do con số ước dở mà do *chọn đường đi đắt*. Sửa con số mà giữ đường đi thì lần sau vẫn đắt, chỉ là biết trước.
 
-**Tình trạng thẳng thắn:** cơ chế này mới có từ 6/12. Trong 52 lô đã đo, **chưa lô nào** có ước tính được ghi kèm, nên so ước với thật hiện chưa có một điểm dữ liệu nào. Đây không phải lỗi, chỉ là nó chưa kịp sinh ra bằng chứng. Đừng đọc "đã có" trong tài liệu thành "đã chạy được".
+**Tình trạng (8/12):** ngày 7/12, trong 52 lô đã đo **chưa lô nào** có ước tính, vì ước tính của mảng không được chép sang chỗ phép đo đọc. Lỗi ống dẫn đó đã sửa: nay 3 trên 55 lô có số. Ba điểm dữ liệu chưa đủ hiệu chỉnh gì, và cách đọc còn bẫy (tổng ước cộng cả mảng chưa chạy, xem J14 chặng 8). Thiếu ước tính ở một mảng thì máy chỉ **nhắc**; thứ bị chặn là thiếu ước tính trong mục "cách làm" của trang kế hoạch.
+
+**Vượt ước thì sao?** Đã chốt, **chưa dựng**: thật quá 3 lần ước thì ghi một sự kiện "vượt dự báo" (overrun) mà không cắt việc, phiên sau phải ghi vì sao lệch; tính hệ số thật/ước theo loại việc và theo game; một loại lệch quá 2 lần hai lô liền thì kế hoạch kế phải viết lại "cách làm". Chọn ghi chứ không cắt vì ước tính chưa được hiệu chỉnh: cắt theo nó là cắt theo một con số đoán. Cái giá: việc vượt xa vẫn chạy, bạn chỉ biết sau.
 
 ## 2. Phần "cách làm": buộc cân 2–3 phương án theo chi phí
 
@@ -48,7 +50,7 @@ Quy tắc: *lặp ở tầng rẻ, tầng đắt chỉ xác nhận cuối cùng,
 ## 3. Vì sao không bắt agent ghi "xác suất thành công"
 
 **Phương án đã xét:** mỗi việc ghi một xác suất thành công, rồi chấm độ chính xác của dự báo (điểm này gọi là **Brier score**, đo độ lệch bình phương giữa xác suất đã dự báo và kết quả 0/1).
-**Hệ đang làm:** không hỏi agent xác suất; dùng **tỷ lệ thật từ lịch sử các lô trước**, cạnh ước token.
+**Hệ đang làm:** không hỏi agent xác suất; ghi tỷ lệ thật của từng lô trước cạnh ước token. Tỷ lệ chia theo loại việc để người lập nhìn vào lúc lập thì **chưa dựng**.
 **Vì sao:** một nghiên cứu công bố năm 2026 trên một bộ bài lập trình thật cho thấy các agent tự ước khả năng thành công quá lạc quan *có hệ thống*: tự đoán đúng khoảng 73% nhưng thực tế khoảng 35%. Lời tự tin của agent không đáng làm cơ sở; lịch sử của chính xưởng này đáng hơn nhiều, và nó đã được ghi sẵn sau mỗi lô.
 **Cái giá:** lúc mới khởi động chưa có lịch sử (bài toán "khởi động lạnh"). Hệ xử lý bằng cách giữ lô thử nhỏ để tích mẫu, thay vì phỏng đoán.
 
@@ -68,7 +70,7 @@ Cơ chế dừng này chỉ chặn *việc gửi lô tiếp theo* (không gửi 
 | Cách | Mạnh | Yếu |
 |---|---|---|
 | A. Xác suất thành công mỗi việc, chấm Brier | chuẩn mực trong dự báo | agent quá tự tin có hệ thống; cần nhiều mẫu mới hiệu chỉnh được |
-| B. Ước token + cách làm + lịch sử lô (đang dùng) | dùng lại thứ đã có; kiểm được; sửa được cách làm chứ không chỉ con số | chưa có dữ liệu so ước/thật; "cách làm" có thể điền cho đủ |
+| B. Ước token + cách làm + lịch sử lô (đang dùng) | dùng lại thứ đã có; kiểm được; sửa được cách làm chứ không chỉ con số | mới 3 lô có ước để so; "cách làm" có thể điền cho đủ |
 | C. Bộ lập kế hoạch thông minh (mỗi nút một câu hỏi, giữ bản đồ biết/chưa biết) | đẹp, hợp việc chẩn đoán | phức tạp, sửa lỗi chưa đo thấy, dễ điền mẫu rỗng |
 
 ## 6. Scale

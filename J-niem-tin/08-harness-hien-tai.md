@@ -3,6 +3,7 @@
 > Học bài này TRƯỚC J09–J13: các bài sau mỗi bài đào sâu một chặng của bản đồ ở đây.
 > Cần đọc trước: J01 (vòng lặp, xong = lệnh kiểm qua), J07 (ba vòng phản hồi).
 > Mọi chi tiết dưới đây đã đối chiếu với code của một monorepo game không công khai (đọc lúc 2026-12-07); chỗ nào code khác tài liệu thì theo code.
+> **Cập nhật 2026-12-08:** bỏ trần cố định ở chặng 2; ước tính của mảng đã tới sổ lô (chặng 7). Đường đi của một *kế hoạch*: [J14](14-plan-di-tron-duong.md).
 
 ## Chuyện mở đầu
 
@@ -22,7 +23,7 @@ Với mỗi mũi tên, tự hỏi "lỗi nào lọt qua mũi tên này?". Giữ 
 | # | Chặng | Ai làm | Tốn token? |
 |---|---|---|---|
 | 1 | Cổng gửi: kiểm kế hoạch trước khi nhận việc | máy (và một lượt phản biện nếu lô lớn) | ít |
-| 2 | Vòng điều phối: mở chỗ làm, chia việc, canh trần | chương trình thường, không có LLM | **0** |
+| 2 | Vòng điều phối: mở chỗ làm, chia việc, canh điều kiện dừng | chương trình thường, không có LLM | **0** |
 | 3 | Phiên làm việc: agent viết code | agent | nhiều nhất |
 | 4 | Lệnh kiểm + soát phạm vi | máy | 0 |
 | 5 | Người chấm độc lập | agent khác, rẻ hơn, chỉ đọc | ít |
@@ -47,7 +48,7 @@ Nếu lô trước của game đó có dưới một nửa mảng xong, máy ch�
 
 Một chương trình Python thường, cứ 30 giây "gõ nhịp" một lần. Nó không hiểu gì về game; nó chỉ làm quản lý hạ tầng:
 mở cho mỗi làn một **worktree** riêng (một bản làm việc git tách biệt, giống mở một clone nhỏ cho từng người), kiểm đĩa trống, kiểm cái hàng rào chặn lệnh nguy hiểm đã nạp được chưa (không nạp được thì **không chạy**, kiểu "đóng cửa khi có sự cố"),
-và canh các trần: mỗi mảng dài tối đa khoảng 3 triệu token, 80 lượt, 3 giờ, 3 phiên; mỗi đêm khoảng 12 triệu token và 8 giờ. Ba mảng liên tiếp hỏng thì cả làn bị dừng.
+và canh điều kiện dừng. Trước 8/12 có cả trần cố định (mỗi mảng dài khoảng 3 triệu token, 80 lượt, 3 giờ, 3 phiên; mỗi đêm khoảng 12 triệu token và 8 giờ); nay **đã bỏ** (J09 nói vì sao). Còn lại: ba mảng liên tiếp hỏng thì cả làn bị dừng; phiên im lặng hẳn quá một giờ thì bị cắt; hết hạn mức thật thì chờ; thiếu đĩa thì không chạy; bạn dừng tay được bất cứ lúc nào.
 
 - **Bắt được:** chạy khi đĩa đầy, chạy không có hàng rào, một làn hỏng kéo cả đêm cháy token.
 - **Hở:** chính tầng hạ tầng này là chỗ việc "không chạy được" nhiều nhất. Từ 5/12, trong 34 lượt kết thúc kiểu "không chạy" thì 14 là do worktree không dựng được, 7 hết giờ đêm, 7 do mảng phụ thuộc đã hỏng, 6 do thiếu đĩa.
@@ -55,7 +56,7 @@ và canh các trần: mỗi mảng dài tối đa khoảng 3 triệu token, 80 l
 
 ### Chặng 3 — Phiên làm việc
 
-Agent nhận: lời giao, lệnh kiểm, phạm vi, ngân sách, và nếu đây là phiên thứ hai trở đi thì cả **bản bàn giao** của phiên trước (gồm mục "đã thử và thất bại, cấm lặp lại").
+Agent nhận: lời giao, lệnh kiểm, phạm vi, và nếu đây là phiên thứ hai trở đi thì cả **bản bàn giao** của phiên trước (gồm mục "đã thử và thất bại, cấm lặp lại").
 Một phiên bị cắt khi ngữ cảnh gần đầy (khoảng 140–160 nghìn token) thì ghi bàn giao rồi mở phiên mới. Nếu phiên sau không đưa cây sửa hay kết quả kiểm tiến hơn phiên trước, mảng bị cất sang bên.
 Song song, một bộ phát hiện kẹt theo dõi trong phiên (lặp lệnh, đứng log, quay lại trạng thái cũ) nhưng **đang chạy chế độ chỉ ghi**; J09 nói vì sao.
 
@@ -90,7 +91,7 @@ Công việc nằm trên nhánh riêng của làn. Gộp thế này: chỉ áp t
 ### Chặng 7 — Báo cáo và đo cả lô
 
 Báo cáo sáng dựng từ **sổ ghi sự kiện** (từng phiên, từng lệnh, từng lần chấm), không từ lời agent. Mỗi mảng được xếp: *đã vào code* / *đã nối vào game* / *chưa làm*.
-Cuối lô, máy tự đo: bao nhiêu mảng xong trên số mảng thực sự chạy, bao nhiêu qua người chấm ngay lần đầu, token mỗi mảng xong, giờ mỗi mảng xong. Số này nuôi luật "lô dưới 50% thì dừng" ở lần gửi sau (J09, J12).
+Cuối lô, máy tự đo: bao nhiêu mảng xong trên số mảng thực sự chạy, bao nhiêu qua người chấm ngay lần đầu, token mỗi mảng xong, giờ mỗi mảng xong, và (từ 8/12) tổng ước tính của lô. Phép đo này chạy **trước** bước gộp, nên mảng gộp trượt vẫn được đếm là xong. Số này nuôi luật "lô dưới 50% thì dừng" ở lần gửi sau (J09, J12).
 
 - **Bắt được:** báo cáo tô hồng; một lô tệ lặng lẽ lặp lại.
 - **Hở:** toàn bộ phép đo là về *làm việc*, không có phép đo nào về *tiến tới mốc phát hành*. Sáng ra, câu "đêm qua thêm mấy điều kiện phát hành xanh?" chưa trả lời được (J07, J10, J13).
@@ -111,7 +112,7 @@ Cuối lô, máy tự đo: bao nhiêu mảng xong trên số mảng thực sự 
 **Phương án đã xét:** để một agent điều phối "thông minh" quyết định chia việc, theo dõi, quyết dừng.
 **Hệ đang làm:** điều phối bằng chương trình tất định, 0 token; chỉ hai chỗ dùng LLM (làm, chấm).
 **Vì sao:** một agent điều phối phải giữ cả đêm trong ngữ cảnh, càng dài càng nhiễu và càng đắt; còn một vòng lặp thường thì không quên, không bị thuyết phục, và kiểm thử được bằng test thường.
-**Cái giá:** không có chỗ nào "tự biết" việc này sắp hỏng. Mọi phán đoán phải được viết thành luật cụ thể (trần, số lần sửa, ngưỡng lô), nên luật sai thì sai đều đều, và phải có số đo để thấy.
+**Cái giá:** không có chỗ nào "tự biết" việc này sắp hỏng. Mọi phán đoán phải được viết thành luật cụ thể (điều kiện dừng, số lần sửa, ngưỡng lô), nên luật sai thì sai đều đều, và phải có số đo để thấy.
 
 ## 5. Scale
 

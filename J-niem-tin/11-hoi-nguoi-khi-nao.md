@@ -1,7 +1,7 @@
 # J11 — Hỏi bạn khi nào: giữ quyết định của bạn mà bạn gần như không phải có mặt
 
 > Cần đọc trước: J06 (quyền kiếm được), J10 (ai định nghĩa xong).
-> Đối chiếu với code và tài liệu của một monorepo game không công khai, 2026-12-07.
+> Đối chiếu với code và tài liệu của một monorepo game không công khai, 2026-12-07; cập nhật quyết định và hiện trạng 2026-12-08.
 
 ## Chuyện mở đầu
 
@@ -62,6 +62,19 @@ Phần trong gói mà còn đánh dấu "THIẾU" là việc xin bạn hoặc b�
 | Không bao giờ | không phiền | trôi mục tiêu |
 
 Kênh bất thường vẫn tồn tại: một việc cần tiền hoặc xoá dữ liệu thì dừng đúng chỗ đó và đợi bạn, các việc khác tiếp tục.
+
+### Giữa hai mốc: chống trôi mà không hỏi mỗi đêm
+
+Hỏi đầu mốc thì rẻ, nhưng một mốc kéo nhiều đêm và mục tiêu có thể trôi dần. **Đã chốt tối 7/12**:
+
+- Điều kiện phát hành mới phải trích một dòng mục đích hoặc điều cấm trong gói ý định.
+- Báo cáo tuần có tỷ lệ token rơi vào mảng nối tới điều kiện của mốc; tụt thì bộ phận thiết kế xem lại kế hoạch, không hỏi bạn.
+- Bạn chỉ bị hỏi ở **ba sự kiện**, kèm ảnh đặt cạnh ảnh neo: mốc đạt hết điều kiện máy; một mảng muốn làm được thì phải phạm một điều cấm; thiết kế trả lại cùng một điều kiện hai lần.
+- 14 ngày không sự kiện nào thì bạn nhận một bản tóm tắt, bỏ qua được.
+
+**Phương án đã xét:** hỏi theo lịch · hỏi theo sự kiện. **Chọn:** sự kiện. **Vì sao:** số câu hỏi đi theo số chỗ có gì đó để quyết, không theo số ngày. **Cái giá:** trôi chậm, không chạm sự kiện nào, chỉ lộ ở lưới 14 ngày.
+
+**Hiện trạng 8/12:** cả bốn gạch đầu dòng **chưa dựng**. Đang chạy thật vẫn chỉ là: mảng tính năng phải nêu một điều kiện còn đỏ.
 
 ## 5. Câu "tiến độ phẳng" có phải sự kiện dừng không?
 
