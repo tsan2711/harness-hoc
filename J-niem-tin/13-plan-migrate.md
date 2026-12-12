@@ -24,11 +24,11 @@ Tối 7/12, sau khi bài này viết xong, chủ dự án chốt thêm năm vi�
 |---|---|
 | Ước tính của mảng tới được sổ lô | **xong**, đã vào nhánh chính |
 | Bỏ trần cố định token, lượt, giờ, số phiên, số việc | **xong**, đã vào nhánh chính (J09) |
-| Kiểm cú pháp lệnh đo điều kiện phát hành lúc commit | chưa làm; đây là việc đi trước bước 2 |
-| Sự kiện "vượt dự báo" và hệ số thật/ước theo loại việc | chưa làm (J12) |
-| Chống trôi mục tiêu giữa hai mốc | chưa làm (J11) |
+| Kiểm cú pháp lệnh đo điều kiện phát hành lúc commit | **xong** (8/12 trưa): chặn lệnh đo mới hoặc đổi sai cú pháp; tám lệnh sai cũ đã sửa |
+| Sự kiện "vượt dự báo" và hệ số thật/ước theo loại việc | **xong** (J12); mới có 1 sự kiện và 3 lô có ước, chưa đủ để hiệu chỉnh |
+| Chống trôi mục tiêu giữa hai mốc | **xong** (J11): điều kiện mới phải trích gói ý định, bạn chỉ bị hỏi ở ba sự kiện |
 
-Bản cập nhật này chỉ kiểm lại năm việc trên, không đo lại sáu bước.
+Cả năm việc đã vào nhánh chính trong cùng ngày 8/12 (bản cập nhật 12/12 đã kiểm lại bằng cách chạy test của từng việc). Bản cập nhật chỉ kiểm lại năm việc này, không đo lại sáu bước dưới.
 Một bài học từ chính đợt này: năm việc được xếp thành một chuỗi, mảng sau chờ mảng trước. Mảng thứ hai bị cắt, ba mảng còn lại không chạy. "Mỗi bước qua cổng mới sang bước sau" chỉ đúng khi bước sau **thật sự cần** bước trước (J14).
 
 ## 1. Nguyên tắc xếp thứ tự: đo, rồi sửa đúng chỗ đo chỉ ra, rồi mới mở rộng

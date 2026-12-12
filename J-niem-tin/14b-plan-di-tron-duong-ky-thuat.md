@@ -36,17 +36,17 @@
 `night-20261207-234731`: H1 DONE, H2 PARKED `cap_time`, H3–H5 NOT_RUN `dependency_failed`. Sổ lô: `attempted 2, done 1, tokens_per_done 742156, est_tokens 1500000`.
 Phiếu gửi lại ngày 8/12 chỉ còn H3 → H4 → H5, và H3 không còn `Sau:`.
 
-## 4. Trạng thái năm việc chốt từ buổi debate
+## 4. Trạng thái năm việc chốt từ buổi debate (cả năm đã vào main)
 
 | Việc | Trạng thái | Bằng chứng |
 |---|---|---|
 | H1 Ước tới sổ lô | trong main | `a62e0b430`, `f87ec817c`; `test_est_ledger.py` 3/3 |
 | H2 Bỏ trần | trong main và origin | `7e2e98b90` + `c5ff45953`, gộp `d75d882b5` (8/12 09:47); `test_no_fixed_caps.py` 10/10 |
-| H3 Kiểm cú pháp lệnh release eval | chưa | không có `test_release_check_syntax.py` trên nhánh nào; pre-commit chỉ có ratchet |
-| H4 Sự kiện overrun | chưa | không có `test_forecast_overrun.py`; sổ đêm 0 sự kiện overrun |
-| H5 Chống trôi giữa mốc | chưa | không có `test_intent_drift.py` |
+| H3 Kiểm cú pháp lệnh release eval | trong main (8/12 12:46) | `562066fea`; `checksyntax.py`, `releasegate.py syntax`, pre-commit; `test_release_check_syntax.py` 4/4. Chỉ chặn dòng `check` mới hoặc đổi |
+| H4 Sự kiện overrun | trong main (8/12 12:49) | `939a9ca36`; `conductor.py` `OVERRUN_X = 3`, `_overrun`; `planning.py` `kind_stats`, `drift_problems` (`DRIFT_X = 2`, đòi dòng `Đổi (<loại>): …`); `test_forecast_overrun.py` 4/4. Sổ đêm mới có 1 sự kiện overrun |
+| H5 Chống trôi giữa mốc | trong main (8/12 12:51) | `26b1a08f9`; `intent.py` (`check`, `ask` là cửa duy nhất tới người, `weekly`); `test_intent_drift.py` 6/6. Chỉ kiểm câu trích có thật (≥ 12 ký tự), không kiểm liên quan |
 
-H3–H5 đang nằm ở một phiếu `open` trong hộp thư phòng harness.
+Cả ba vào main vài giờ sau lần đăng đầu của bài này; bảng này đã cập nhật 12/12 sau khi chạy lại ba test trên bản chép sạch.
 Một lô khởi động 07:53 ngày 8/12, trước lúc gộp H2, vẫn bị cắt `cap_time` lúc 09:26.
 
 ## 5. Tự kiểm lại
@@ -55,6 +55,7 @@ Một lô khởi động 07:53 ngày 8/12, trước lúc gộp H2, vẫn bị c�
 grep -n "'short'\|'long'\|'night'" tools/night/conductor.py
 python3 tools/harness/tests/test_no_fixed_caps.py
 python3 tools/harness/tests/test_est_ledger.py
-ls tools/harness/tests | grep -E 'release_check_syntax|forecast_overrun|intent_drift'   # rỗng = chưa làm
+ls tools/harness/tests | grep -E 'release_check_syntax|forecast_overrun|intent_drift'   # đủ 3 file = đã vào main
+python3 tools/company/releasegate.py syntax   # lệnh check còn sai cú pháp (kể cả lỗi cũ)
 python3 -c "import json;r=[json.loads(l) for l in open('company/state/night/batches.jsonl')];print(sum(1 for x in r if x.get('est_tokens')),'/',len(r))"
 ```

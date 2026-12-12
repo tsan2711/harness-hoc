@@ -74,7 +74,7 @@ Hỏi đầu mốc thì rẻ, nhưng một mốc kéo nhiều đêm và mục ti
 
 **Phương án đã xét:** hỏi theo lịch · hỏi theo sự kiện. **Chọn:** sự kiện. **Vì sao:** số câu hỏi đi theo số chỗ có gì đó để quyết, không theo số ngày. **Cái giá:** trôi chậm, không chạm sự kiện nào, chỉ lộ ở lưới 14 ngày.
 
-**Hiện trạng 8/12:** cả bốn gạch đầu dòng **chưa dựng**. Đang chạy thật vẫn chỉ là: mảng tính năng phải nêu một điều kiện còn đỏ.
+**Hiện trạng:** đã vào nhánh chính ngay trong ngày 8/12. Điều kiện mới phải trích dòng gói ý định (máy chỉ kiểm câu trích có thật, không kiểm liên quan); báo cáo tuần tính tỷ lệ token vào mảng nối điều kiện mốc; câu hỏi tới bạn đi qua **một cửa duy nhất** và cửa đó đòi ảnh đặt cạnh ảnh đã duyệt; 14 ngày không sự kiện thì gửi bản tóm tắt. Chưa có số đo nào về việc nó giảm trôi hay không.
 
 ## 5. Câu "tiến độ phẳng" có phải sự kiện dừng không?
 

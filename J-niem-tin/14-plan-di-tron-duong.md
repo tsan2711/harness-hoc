@@ -44,7 +44,7 @@ Bạn chốt rất ít thứ (J10, J11): mốc đích, đường cắt phạm vi
 
 - **Máy chặn:** đổi hoặc bỏ một điều kiện đã chốt mà không có bộ phận khác nhận thì commit bị từ chối. Cơ chế này gọi là **ratchet** (bánh cóc, chỉ quay một chiều, J10).
 - **Luật chữ:** kế hoạch nên trỏ về gói ý định; chỗ còn trống thì đi hỏi, không tự đoán.
-- **Lọt:** *thêm* điều kiện mới là tự do, kể cả điều kiện chẳng dính gì tới ý định của bạn. Game chưa có danh sách điều kiện thì cổng ở chặng 4 dựa trên danh sách đó tự tắt.
+- **Lọt:** từ 8/12 điều kiện *mới* phải trích nguyên văn một dòng "mục đích" hoặc "điều cấm" trong gói ý định, nhưng máy chỉ kiểm câu trích **có thật trong gói**, không kiểm điều kiện đó có thật sự phục vụ dòng ấy. Game chưa có danh sách điều kiện thì cổng ở chặng 4 dựa trên danh sách đó tự tắt.
 
 ### Chặng 2 — Chia mảng
 
@@ -137,15 +137,15 @@ Tổng ước cộng cả mảng chưa chạy, còn token thật chỉ có ở m
 - Lô không có mảng nào xong thì sổ không giữ tổng token đã tiêu.
 - Sổ lô được ghi **trước** khi gộp. Gộp trượt thì sổ vẫn đếm mảng đó là xong.
 
-Luật "lệch gấp đôi thì xem lại cách làm" hiện là luật chữ. Việc báo động khi vượt ước đã được chốt nhưng chưa dựng (J12).
+Từ 8/12 có thêm hai thứ, cả hai chỉ ghi chứ không cắt việc: mảng dùng quá 3 lần ước thì sổ ghi một sự kiện vượt dự báo và phiên được nhắc cứ làm tiếp, bàn giao ghi vì sao lệch; sổ lô tính hệ số thật/ước theo loại việc, và một loại lệch quá 2 lần ở hai lô liền thì lần gửi sau bị chặn cho tới khi trang kế hoạch có một dòng nói đổi cách làm ở đâu. Cái cổng đó chỉ kiểm có dòng đó, không kiểm cách mới có khác thật (J12). Lúc viết, mới 3 lô có ước nên chưa loại nào đủ hai lô để chạm cổng.
 
 ## 3. Sổ tổng: ba mức cưỡng chế
 
 | Mức | Nghĩa | Ví dụ trong đường đi này |
 |---|---|---|
 | **Máy chặn** | không qua thì không đi tiếp | thiếu lệnh kiểm; thiếu tiêu chí; sửa ngoài phạm vi; lệnh kiểm đỏ; gộp mà trượt trên nhánh chính; nới điều kiện phát hành |
-| **Chặn một phần** | có cổng nhưng có cửa vòng | loại mảng tự khai; dấu đạt của người phản biện; kiểm tiền/xoá bằng từ khoá; nhắc thiếu ước tính; cổng chỉ chạy khi có đính kế hoạch |
-| **Luật chữ** | dựa vào người lập và người đọc | lát dọc; cỡ 20–40 phút; thứ tự theo rủi ro; phụ thuộc có thật; chọn cách rẻ; lệch gấp đôi thì đổi cách làm |
+| **Chặn một phần** | có cổng nhưng có cửa vòng | câu trích gói ý định chỉ kiểm có thật, không kiểm liên quan; dòng "đổi cách làm" chỉ kiểm có mặt; loại mảng tự khai; dấu đạt của người phản biện; kiểm tiền/xoá bằng từ khoá; nhắc thiếu ước tính; cổng chỉ chạy khi có đính kế hoạch |
+| **Luật chữ** | dựa vào người lập và người đọc | lát dọc; cỡ 20–40 phút; thứ tự theo rủi ro; phụ thuộc có thật; chọn cách rẻ; cách làm mới thật sự khác cách cũ |
 
 Cách dùng bảng này: **mỗi lần một lỗi lọt, hỏi nó thuộc mức nào.** Lỗi ở mức luật chữ mà lặp lại hai ba lần là ứng viên nâng lên cổng (J03). Lỗi mới xảy ra một lần thì chưa đáng thêm cổng, vì cổng nào cũng có giá.
 
@@ -169,7 +169,7 @@ Cách dùng bảng này: **mỗi lần một lỗi lọt, hỏi nó thuộc mứ
 
 **C. Kế hoạch sinh từ khoảng cách tới đích.** Điều kiện phát hành nào đỏ thì thành mảng.
 *Mạnh:* khó làm việc vô ích vì mỗi mảng phải kéo một điều kiện.
-*Gãy khi:* điều kiện không đo chạy được, hoặc trạng thái ghi tay. Hệ đang ở đúng chỗ này: nhiều lệnh đo viết sai cú pháp từ 7/12 và chưa sửa.
+*Gãy khi:* điều kiện không đo chạy được, hoặc trạng thái ghi tay. Ngày 7/12 tám lệnh đo viết sai cú pháp; từ 8/12 lệnh đo mới hoặc đổi phải qua bộ kiểm cú pháp lúc commit và tám lệnh đó đã được sửa. Còn hai lệnh trỏ vào một script chưa tồn tại: cú pháp đúng, nhưng chưa chạy được.
 
 **D. Agent lập kế hoạch lại trong lúc chạy.**
 *Mạnh:* phản ứng được với điều chỉ lộ ra khi làm.
