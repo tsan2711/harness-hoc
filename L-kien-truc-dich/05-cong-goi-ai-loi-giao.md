@@ -95,6 +95,7 @@ Lời giao là **thứ duy nhất** harness nói với thợ. Hệ đích dựng
 | 4 | **Trí nhớ qua lượt** | "Ghi chú lượt trước: `production/progress/kit-sign.md` — đọc trước, cập nhật trước khi dừng" | phiên mới quên sạch (L01); đây là ô duy nhất của thợ |
 | 5 | **Lý do trượt lần trước** (nếu có) | "Lần chấm trước TRƯỢT: sửa ngoài vùng `touches`: ProjectSettings/Graphics.asset" | vòng phản hồi ngắn nhất (L00 mục 5c) |
 | (+) | **Con trỏ tri thức theo mảng** (nếu việc thuộc một mảng) | "Domain `art`: đọc `domains/art/README.md` trước (tri thức, ảnh ref, rubric chấm)" | *con trỏ*, không phải nội dung: thợ tự đọc khi cần (L10) |
+| (+) | **Trần tài nguyên** | "Trần lượt này: 3 giờ, 5 USD; lượt thứ 2/3." | thông tin cho kế hoạch, không phải chốt (L03 mục 8) |
 | (+) | **Câu kết** | "Tự chọn cách làm. Xong hoặc không làm được thì dừng; mã thoát 0 = bạn cho là đã xong." | trao quyền chọn cách; định nghĩa tín hiệu kết thúc |
 
 Kết quả là một lời giao **vài chục dòng**, không phải vài nghìn chữ.
@@ -277,7 +278,7 @@ sao nó phải ngắn đủ để chủ đọc hết.
 
 <details><summary>Đáp án bài tập</summary>
 
-1. **Giữ** — tài nguyên thật, đổi cách lên kế hoạch (L03). (Hệ hiện tại chưa có dòng này — thiết kế.)
+1. **Giữ** — tài nguyên thật, đổi cách lên kế hoạch (L03). (Có từ 12-16: "Trần lượt này: … giờ, … USD; lượt thứ …/…".)
 2. **Bỏ** — khuôn cách làm, và "chờ duyệt" không có ai duyệt giữa lượt.
 3. **Giữ được** nếu đặt trong gói domain (con trỏ); tốt hơn nữa là quy ước máy kiểm được thì đưa vào lệnh kiểm.
 4. **Bỏ** — dán sẵn, tốn token mọi lượt; thợ tự đọc khi cần.

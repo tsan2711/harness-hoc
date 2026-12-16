@@ -220,7 +220,8 @@ giữ ý tưởng **breaker**, bỏ phần **phân bậc** — vì Bi chốt 12-
 | thợ dùng đúng tài khoản dành cho nó | `def agent_env`: `HOME=~/.sanne-worker`, token dài hạn đọc từ Keychain mục `sanne-worker-claude` (vì hồ sơ HOME giả không có Keychain riêng) |
 | một Unity mỗi lúc | `[game.PhantomJoker] parallel = 1`; chấm chạy qua `unity-turn.sh` để xếp lượt Unity |
 
-**Chưa dựng (thiết kế):** đưa "còn bao nhiêu" vào lời giao (`def prompt_for` hiện chưa có dòng trần giờ/tiền); đọc giờ mở khoá trong
+**Đã dựng 12-16:** lời giao có dòng "Trần lượt này: 3 giờ, 5 USD; lượt thứ 1/3" (`def prompt_for`, commit `45def83`).
+**Chưa dựng (thiết kế):** đọc giờ mở khoá trong
 thông báo hạn mức; sổ hạn mức chung nhiều máy (chưa có máy thứ hai).
 
 ---
