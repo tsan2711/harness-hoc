@@ -301,13 +301,26 @@ Và **điều kiện tắt** (đo ngược — *ablation*): mỗi quý tắt t�
 | bộ nhớ về con người | thư mục memory của Claude: chỉ điều về Bi + cách làm việc, không trạng thái | **có** |
 | graph tất định + lan `suspect` | `tools/harness/kg.py suspect` (cạnh phụ thuộc, nút đổi sau nút phụ thuộc → nghi cũ) | **có** ở hệ cũ, giữ phần tất định |
 | claim có `scope.engine`, `origin.quote`, `status=suspect` khi `ProjectVersion.txt` đổi, `check`, bộ đếm có ích/có hại | lược đồ trong `03` §3 | **chưa dựng** — thiết kế; `claims.py` chưa có trường `suspect` |
-| bộ ca tri thức (3 loại câu) | `recall_eval` thu nhỏ — `03` §3 | **chưa dựng** |
-| chỉ mục tìm toàn văn nếu đo thấy cần | `tobi/qmd` (MIT) thay ~2k dòng recall tự viết | **chưa cần** — chờ bộ ca |
+| bộ ca tri thức (3 loại câu) | `sanne-core/eval/search/` — 52 câu vi/en, loại `fact` / `decision` / `superseded` (tri thức đã đổi) / `abstain` (nguồn không đủ), mỗi câu có tệp đích + trích nguyên văn (bộ đo kiểm trích còn khớp trước khi chạy) | **có** (đêm 12-15, `f5be029`) |
+| chỉ mục tìm toàn văn / embedding nếu đo thấy cần | `tobi/qmd` (MIT) thay ~2k dòng recall tự viết; `run.py --method qmd` đã có chỗ cắm | **có tín hiệu bật** — xem dưới |
 | `recall.sqlite` + vector/router/distill | giữ nguyên tới W3, rồi chuyển ra kho lưu trữ ngoài repo, **không xoá** (xoá hẳn cần Bi duyệt) | chờ W3 |
+
+**Số đo thật 12-16** (`python3 eval/search/run.py --method grep`, recall@5 = tệp đích nằm trong 5 kết quả đầu):
+
+```
+en  all  11/16  68.8%      vi  all  7/29  24.1%
+en  superseded 0/2          vi  fact 2/13 15.4%
+```
+
+Đọc theo mục 10: câu **tiếng Việt diễn đạt lại** trượt vì từ vựng (tài liệu viết một kiểu, câu hỏi nói kiểu khác) — đúng dòng 1 của bảng
+điều kiện, và đúng chỗ embedding giỏi (5c: đồng nghĩa, diễn đạt lại). Hai lưu ý trước khi bật: (1) bộ đo `grep` là tìm **máy móc** (tách từ
+trong câu hỏi), không phải agent tự đổi từ và tìm lại — phải đo thêm cách agent tự tìm trên cùng bộ câu; (2) `superseded` en 0/2 là lỗi
+**lưu** (mục 7), không chỉ mục nào chữa. Bước kế: chạy `--method qmd` (toàn văn + embedding) trên cùng bộ, bật làm **công cụ** nếu vi
+tăng rõ mà en không tụt.
 
 Nói thẳng câu trả lời cho chủ: **đơn giản là vì đã đo** — hệ phức tạp đã dựng, đã chạy một năm, đã không thắng tìm theo chữ trên chính dự án
 này; còn bài toán thật (tri thức cũ theo phiên bản engine) nằm ở khâu lưu, mà hệ phức tạp không giải. Embedding và graph **chưa bị loại**: chúng
-có điều kiện bật ở mục 10, và vì chỉ là dẫn xuất nên bật lúc nào cũng được, không cần dọn đường trước.
+có điều kiện bật ở mục 10 — và embedding cho câu tiếng Việt đã chạm điều kiện đó, và vì chỉ là dẫn xuất nên bật lúc nào cũng được, không cần dọn đường trước.
 
 ---
 

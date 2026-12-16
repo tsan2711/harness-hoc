@@ -216,8 +216,9 @@ chấm theo lời kể (trục 3 thủng). Sổ nhận `production/accepted.json
 | `bi:` → `review`; chủ duyệt | `grade` đặt `status='review'`; `core.py accept|reject` |
 | trượt → lượt sau, hết lượt → chặn | `def fail` + `max_attempts = 3` |
 
-**Chưa có:** thư mục test ẩn của PJ (`~/.sanne-core/PhantomJoker/grader/`) chưa tạo, chưa niêm phong — `doctor` sẽ báo; đó là việc phải làm
-trước việc PJ thật đầu tiên. Người chấm hiện là Claude (cùng hãng với thợ chính, `reviewers = ["claude"]`); khi Codex quay lại có thể dùng
+**Chưa có:** thư mục test ẩn của PJ (`~/.sanne-core/PhantomJoker/grader/`) đã niêm phong nhưng **rỗng** (mã băm = SHA-256 của chuỗi rỗng,
+`e3b0c442…`) — `doctor` báo ĐẠT vì chỉ kiểm niêm phong khớp, không kiểm có test. Việc PJ thật đầu tiên vẫn chạy được (chỉ có kiểm
+công khai), nhưng trục "không biết hết" chưa có; thêm test hồi quy ẩn đầu tiên rồi `seal` lại. Người chấm hiện là Claude (cùng hãng với thợ chính, `reviewers = ["claude"]`); khi Codex quay lại có thể dùng
 chéo hãng.
 
 ---
