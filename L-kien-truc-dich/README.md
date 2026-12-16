@@ -13,7 +13,7 @@ Bi 12-15: "phải kỹ, chi tiết". Mỗi bài cùng độ sâu với D03 (khu�
 | L05 | Cổng gọi AI (AgentPort): một giao diện cho Claude/Codex, lời giao dựng thế nào | trí tuệ | **xong** ([bài](05-cong-goi-ai-loi-giao.md)) |
 | L06 | Khoá W0: quyền, sandbox, hook, cờ dừng, cổng tiền 72h | kiểm soát | **xong** ([bài](06-khoa-w0-tham-quyen.md)) |
 | D03 | Luật đặt ở đâu, bắt lỗi sớm | kiểm soát | **xong** ([bài](../D-hook-cong/03-luat-dat-o-dau-bat-loi-som.md)) |
-| L07 | Bộ chấm độc lập: test ẩn niêm phong, rẻ-trước-đắt-sau, AI chấm sạch, "bi:" | chấm | chưa |
+| L07 | Bộ chấm độc lập: test ẩn niêm phong, rẻ-trước-đắt-sau, AI chấm sạch, "bi:" | chấm | **xong** ([bài](07-bo-cham-doc-lap.md)) |
 | L08 | Gộp + sổ nhận: rebase, ff-only, vì sao không merge tay | chấm → tổ chức | chưa |
 | L09 | Đo 4 số a/b/c/d và vòng phản hồi | chấm → tổ chức | chưa |
 | L10 | Tri thức: gói domain thay phòng ban, AI tự tìm khi cần | trí tuệ | chưa |
