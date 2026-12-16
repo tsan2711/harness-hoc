@@ -7,7 +7,7 @@ Bi 12-15: "phải kỹ, chi tiết". Mỗi bài cùng độ sâu với D03 (khu�
 |---|---|---|---|
 | L00 | Bản đồ: 5 tầng, một việc đi qua hệ thống từ đầu tới cuối, vì sao hệ cũ phình | tất cả | **xong** ([bài](00-ban-do-5-tang.md)) |
 | L01 | Sổ việc là sự thật duy nhất: trạng thái, ai được ghi, nhật ký chỉ-thêm | kiểm soát | **xong** ([bài](01-so-viec-su-that-duy-nhat.md)) |
-| L02 | Controller không dùng AI: vòng reconcile, cùng đầu vào cùng quyết định, chống chạy trùng | kiểm soát | chưa |
+| L02 | Controller không dùng AI: vòng reconcile, cùng đầu vào cùng quyết định, chống chạy trùng | kiểm soát | **xong** ([bài](02-controller-khong-dung-ai.md)) |
 | L03 | Tài nguyên: hạn mức, chuỗi hãng, trần giờ/tiền, hết hạn mức không tính là trượt | thực thi | chưa |
 | L04 | Cách ly: worktree mỗi việc, hồ sơ thợ riêng, snapshot + đường lùi | thực thi | chưa |
 | L05 | Cổng gọi AI (AgentPort): một giao diện cho Claude/Codex, lời giao dựng thế nào | trí tuệ | chưa |
