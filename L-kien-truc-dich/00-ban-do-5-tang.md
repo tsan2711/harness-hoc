@@ -344,8 +344,8 @@ repo (dày sai chỗ); `kit company send` + `route` + dispatch tick + conductor 
 | đo | a/b/c/d | `Seriously/tools/w1/w1_measure.py` |
 
 Trạng thái 12-16: lõi 873 dòng `core.py`, 79 test xanh, đã push; thợ Claude đăng nhập bằng token dài hạn trong Keychain; harness cũ đóng
-băng (`autorun = false`), không xoá. Chưa xong: chặn `touches` lúc ghi file (hiện mới kiểm ở bộ chấm — D03 mục 11), việc PJ thật đầu tiên
-chạy qua lõi, Codex quay lại sau 12-18.
+băng (`autorun = false`), không xoá. Cổng `touches` lúc ghi file đã dời lên sớm (đêm 12-15, `sanne-core/gates/touches.py`: hook chặn Edit/Write ngoài vùng
+khai báo; lệnh shell vẫn do bộ chấm kiểm sau — D03 mục 11). Chưa xong: việc PJ thật đầu tiên chạy qua lõi, Codex quay lại sau 12-18.
 
 Trang có sơ đồ bấm từng bước: `Seriously/company/research/l10/14-de-hieu.html`. Tổng quát từng phần + lý do bỏ cũ:
 `15-tong-quat-he-moi.md` cùng thư mục.
