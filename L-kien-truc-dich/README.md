@@ -16,5 +16,5 @@ Bi 12-15: "phải kỹ, chi tiết". Mỗi bài cùng độ sâu với D03 (khu�
 | L07 | Bộ chấm độc lập: test ẩn niêm phong, rẻ-trước-đắt-sau, AI chấm sạch, "bi:" | chấm | **xong** ([bài](07-bo-cham-doc-lap.md)) |
 | L08 | Gộp + sổ nhận: rebase, ff-only, vì sao không merge tay | chấm → tổ chức | **xong** ([bài](08-gop-va-so-nhan.md)) |
 | L09 | Đo 4 số a/b/c/d và vòng phản hồi | chấm → tổ chức | **xong** ([bài](09-do-4-so.md)) |
-| L10 | Tri thức: gói domain thay phòng ban, AI tự tìm khi cần | trí tuệ | chưa |
+| L10 | Tri thức: gói domain thay phòng ban, AI tự tìm khi cần | trí tuệ | **xong** ([bài](10-tri-thuc-goi-mang-rag-graph.md)) |
 | L11 | Đổi hệ thống = thí nghiệm: bộ việc chuẩn, holdout, A/A, xoá thứ không giúp | tiến hoá | chưa |
